@@ -1,0 +1,92 @@
+(() => {
+'use strict';
+const cities = [['new-delhi','New Delhi',28.6139,77.209,25],['noida','Noida',28.5355,77.391,22],['gurugram','Gurugram',28.4595,77.0266,22],['mumbai','Mumbai',19.076,72.8777,45],['pune','Pune',18.5204,73.8567,35],['chennai','Chennai',13.0827,80.2707,40],['hyderabad','Hyderabad',17.385,78.4867,40],['kolkata','Kolkata',22.5726,88.3639,35],['lucknow','Lucknow',26.8467,80.9462,30],['jamshedpur','Jamshedpur',22.8046,86.2029,25],['vadodara','Vadodara',22.3072,73.1812,25],['surat','Surat',21.1702,72.8311,30],['indore','Indore',22.7196,75.8577,30]];
+const services=['furniture-assembly','furniture-repair','bed-assembly','bed-repair','sofa-repair'];
+const file=location.pathname.split('/').pop() || 'index.html';
+const service=services.find(s=>file.startsWith(s+'-'));
+const routeCity=cities.find(c=>file.endsWith('-'+c[0]+'.html'));
+const legacyCity=service && !routeCity && !file.endsWith('-delhi-ncr.html');
+let saved='';try{saved=localStorage.getItem('tfn-active-city')||'';}catch{}
+let city=routeCity || cities.find(c=>c[0]===new URLSearchParams(location.search).get('city')) || (!legacyCity && cities.find(c=>c[0]===saved));
+const pickers=[...document.querySelectorAll('[data-city-picker]')];
+const status=document.querySelector('[data-location-status]');
+let locationRequest=0;
+function apply(next,persist=true){
+ city=next;
+ if(persist){try{if(city)localStorage.setItem('tfn-active-city',city[0]);else localStorage.removeItem('tfn-active-city');}catch{}}
+ pickers.forEach(el=>el.value=city?city[0]:'');
+ document.querySelectorAll('[data-active-city]').forEach(el=>el.textContent=city?city[1]:'your city');
+ document.querySelectorAll('[data-city-summary]').forEach(el=>el.textContent=city?`Furniture installation and repair in ${city[1]}. Call or WhatsApp to confirm your area, availability and charges.`:'Select one of our 13 active cities. Call or WhatsApp to check availability; no online booking.');
+ document.querySelectorAll('[data-slug]').forEach(a=>{
+  a.href=city?`${a.dataset.slug}-${city[0]}.html`:'#choose-city';
+  a.setAttribute('aria-label',`${a.dataset.name||a.textContent.trim()}${city?' in '+city[1]:' — select city first'}`);
+ });
+ const description=service?service.replaceAll('-',' '):'furniture installation or repair';
+ document.querySelectorAll('[data-city-whatsapp],a[href*="wa.me/"]').forEach(a=>a.href='https://wa.me/919407840541?text='+encodeURIComponent(`Hi The Fix Nation, I need ${description}${city?' in '+city[1]:'. Please help me check my service city'}. Please share availability and charges.`));
+}
+function choose(next){
+ locationRequest++;
+ if(service && next && (!routeCity || routeCity[0]!==next[0])){
+  try{localStorage.setItem('tfn-active-city',next[0]);}catch{}
+  location.assign(`${service}-${next[0]}.html`);return;
+ }
+ apply(next);
+ if(status)status.textContent=city?`${city[1]} selected. Contact us to confirm your exact area.`:'Choose your city to see local services.';
+}
+pickers.forEach(el=>{el.id='choose-city';el.addEventListener('change',()=>choose(cities.find(c=>c[0]===el.value)));});
+document.querySelectorAll('[data-slug]').forEach(a=>a.addEventListener('click',e=>{if(!city){e.preventDefault();pickers[0]?.focus();if(status)status.textContent='Please select your city first.';}}));
+const radians=v=>v*Math.PI/180;
+function distance(lat,lon,c){const a=Math.sin(radians(c[2]-lat)/2)**2+Math.cos(radians(lat))*Math.cos(radians(c[2]))*Math.sin(radians(c[3]-lon)/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+document.querySelectorAll('[data-locate]').forEach(button=>button.addEventListener('click',()=>{
+ const request=++locationRequest;
+ if(!navigator.geolocation || !window.isSecureContext){status.textContent='Location is unavailable here. Please select your city manually.';return;}
+ button.disabled=true;status.textContent='Finding your nearest service city…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  button.disabled=false;if(request!==locationRequest)return;
+  if(pos.coords.accuracy>10000){status.textContent='Location is too approximate. Please select your city manually.';return;}
+  const nearest=cities.map(c=>({c,d:distance(pos.coords.latitude,pos.coords.longitude,c)})).sort((a,b)=>a.d-b.d)[0];
+  if(nearest.d>nearest.c[4]){status.textContent='Your location is outside our listed city areas. Select a city manually or call to check coverage.';return;}
+  // Approximate city detection, never an address or availability guarantee.
+  choose(nearest.c);
+  status.textContent=`Nearest city: ${nearest.c[1]}. Check the selection; our team will confirm your exact area.`;
+ },err=>{button.disabled=false;if(request!==locationRequest)return;status.textContent=err.code===1?'Location permission was not allowed. Select your city manually.':err.code===3?'Location request timed out. Select your city or try again.':'Could not find your location. Please select your city manually.';},{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+}));
+const search=document.querySelector('#search');
+function filter(){let count=0;const q=(search?.value||'').trim().toLowerCase();document.querySelectorAll('.service[data-name]').forEach(a=>{a.hidden=!a.dataset.name.toLowerCase().includes(q);if(!a.hidden)count++;});const empty=document.querySelector('#empty');if(empty)empty.hidden=count>0;}
+search?.addEventListener('input',filter);
+document.querySelector('#searchform')?.addEventListener('submit',e=>{e.preventDefault();filter();document.querySelector('#services')?.scrollIntoView({behavior:'smooth'});});
+apply(city,Boolean(routeCity));
+if(city && status)status.textContent=city[1]+" selected. Contact us to confirm your exact area.";
+if(legacyCity && status)status.textContent='This is a previous service-area page. Select one of our 13 current cities or call to check availability.';
+})();
+
+// Contact intent only: never represents a completed call or confirmed lead.
+(() => {
+  if (window.tfnContactTrackingInstalled) return;
+  window.tfnContactTrackingInstalled = true;
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || typeof window.gtag !== 'function') return;
+    const anchor = event.target?.closest?.('a[href]');
+    if (!anchor) return;
+    let url; try { url = new URL(anchor.href, location.href); } catch { return; }
+    const method = url.protocol === 'tel:' ? 'phone' :
+      url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com'].includes(url.hostname) ? 'whatsapp' : '';
+    if (!method) return;
+    const file = location.pathname.split('/').pop() || 'index.html';
+    const knownCities = ['new-delhi','noida','gurugram','mumbai','pune','chennai','hyderabad','kolkata','lucknow','jamshedpur','vadodara','surat','indore'];
+    const picker = document.querySelector('[data-city-picker]');
+    const selected = knownCities.includes(picker?.value) ? picker.value : '';
+    const routeCity = knownCities.find(c => file.endsWith('-' + c + '.html'));
+    const service = ['furniture-assembly-repair','furniture-assembly','furniture-repair','bed-assembly','bed-repair','sofa-repair','wardrobe-installation'].find(s => file === s + '.html' || file.startsWith(s + '-')) || 'general-furniture';
+    const area = anchor.closest('header') ? 'header' : anchor.closest('footer') ? 'footer' : 'page';
+    try {
+      window.gtag('event', 'contact_click', {
+        contact_method: method,
+        service_city: selected || routeCity || 'not-selected',
+        service_type: service,
+        contact_placement: area,
+        page_path: location.pathname
+      });
+    } catch { /* Analytics must never interrupt calling or WhatsApp. */ }
+  });
+})();
