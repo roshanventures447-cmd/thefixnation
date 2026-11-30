@@ -17,21 +17,21 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/premium-preview.css">
-<link rel="stylesheet" href="css/site-theme.css?v=green-20261125-v2"><meta name="tfn-release" content="green-20261125-v2"></head>
+  <link rel="stylesheet" href="css/premium-preview.css?v=contact-indore-20261126">
+<link rel="stylesheet" href="css/site-theme.css?v=contact-indore-20261126"><meta name="tfn-release" content="contact-20261126"><script src="js/city-contact.js" defer></script><meta name="robots" content="noindex, follow"></head>
 <body>
   <div class="top-strip">
     <div class="wrap">
       <span><b>Customer support</b> +91 94078 40541</span>
       <span>Furniture, handyman and AC services across 70+ cities</span>
-      <span><b>Booking confirmation</b> Rs 49</span>
+      <span><b>Service enquiry confirmation</b> No online payment</span>
     </div>
   </div>
 
   <header class="header">
     <div class="wrap">
       <a class="brand" href="index.html">
-        <img src="img/logo.png" alt="The Fix Nation logo">
+        <img src="img/logo.png" alt="The Fix Nation logo" decoding="async">
         <span>The <b>Fix</b> Nation<small>Trusted Home Services</small></span>
       </a>
       <div class="header-search">
@@ -53,65 +53,44 @@
         <a href="#services">Services</a>
         <a href="#how">How it works</a>
         <a href="#brands">For brands</a>
-        <a href="bookings.html">My Bookings</a>
-        <a class="whatsapp" href="https://wa.me/919407840541" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://wa.me/919407840541" data-city-whatsapp="">WhatsApp</a>
+        <a class="whatsapp" href="https://wa.me/919407840541" target="_blank" rel="noopener" data-city-whatsapp="">WhatsApp</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="book">
+  <section class="location-strip" aria-label="Your service city"><label>Service city <select data-city-picker><option value="">Select your city</option><option value="new-delhi">New Delhi</option><option value="noida">Noida</option><option value="gurugram">Gurugram</option><option value="mumbai">Mumbai</option><option value="pune">Pune</option><option value="chennai">Chennai</option><option value="hyderabad">Hyderabad</option><option value="kolkata">Kolkata</option><option value="lucknow">Lucknow</option><option value="jamshedpur">Jamshedpur</option><option value="vadodara">Vadodara</option><option value="surat">Surat</option><option value="indore">Indore</option></select></label><button type="button" data-locate>Use current location</button><p data-location-status role="status" aria-live="polite">Choose your city to see local services.</p></section><main>
+    <aside class="city-context"><strong data-active-city>Choose a service city</strong><p data-city-summary>Furniture installation and repair enquiries by call or WhatsApp.</p></aside><section class="hero" id="book">
       <div class="wrap hero-grid">
         <div>
           <span class="kicker">Verified service professionals</span>
           <h1>Book carpenter and home services <span>without confusion.</span></h1>
-          <p>Select your city, add the exact service to cart and confirm the visit for Rs 49. The Fix Nation team calls back before assigning the professional.</p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#services">Book a service</a>
-            <a class="btn" href="bookings.html">Track booking</a>
+          <p>Call or WhatsApp our team to discuss service availability, your requirement and the quote. No online service enquiry or payment.</p><div class="hero-actions">
+            <a class="btn primary" href="tel:+919407840541">Call our team</a>
+            <a class="btn" href="tel:+919407840541">Call our team</a>
           </div>
           <div class="booking-box">
-            <form>
-              <label>City
-                <select>
-                  <option>Chennai</option>
-                  <option>Bangalore</option>
-                  <option>Indore</option>
-                  <option>Jaipur</option>
-                  <option>Delhi NCR</option>
-                  <option>Noida</option>
-                  <option>Gurugram</option>
-                  <option>Kolkata</option>
-                  <option>Bhubaneswar</option>
-                  <option>Hyderabad</option>
-                </select>
-              </label>
-              <label>Service
-                <input placeholder="Bed assembly, sofa repair, AC service">
-              </label>
-              <a class="btn primary" href="#services">Find</a>
-            </form>
-          </div>
+            <p>To discuss your requirement, call or WhatsApp our team. No online service enquiry or payment is required.</p><div class="contact-only-actions"><a class="btn primary" href="tel:+919407840541">Call +91 9407840541</a><a class="btn" data-city-whatsapp="" href="https://wa.me/919407840541" target="_blank" rel="noopener">WhatsApp us</a></div></div>
           <div class="proof-row">
             <span><b>70+</b> active cities</span>
-            <span><b>Rs 49</b> booking confirmation</span>
-            <span><b>Auto ref</b> after submit</span>
+            <span><b>No online payment</b> service enquiry confirmation</span>
+            <span><b>team assistance</b> after submit</span>
           </div>
         </div>
 
         <div class="visual-panel">
           <div class="visual-main">
-            <img src="img/slider-bed-installation.jpg" alt="The Fix Nation carpenter installing a bed">
+            <img src="img/slider-bed-installation.jpg" alt="The Fix Nation carpenter installing a bed" decoding="async">
             <div class="visual-caption">
               <span>Most booked</span>
               <strong>Bed installation</strong>
             </div>
           </div>
           <div class="floating-card">
-            <strong>Simple booking flow</strong>
+            <strong>Simple service enquiry flow</strong>
             <span>1. Share city and address</span>
             <span>2. Add required service</span>
-            <span>3. Confirm Rs 49 and get callback</span>
+            <span>3. Confirm No online payment and get callback</span>
           </div>
         </div>
       </div>
@@ -127,28 +106,25 @@
           <p>Add one or more services before confirming. Final work charge is shared after inspection.</p>
         </div>
         <div class="service-grid">
-          <a class="service-card" href="bed-assembly-chennai.html">
-            <img src="img/service-bed-assembly.png" alt="Bed assembly">
-            <div><span>Most booked</span><strong>Bed Assembly</strong><small>Single, double, hydraulic and storage bed setup</small></div>
-          </a>
+          <a class="service-card" href="tel:+919407840541">Call our team</a>
           <a class="service-card" href="sofa-assembly-chennai.html">
-            <img src="img/slider-sofa-installation.jpg" alt="Sofa installation">
+            <img src="img/slider-sofa-installation.jpg" alt="Sofa installation" decoding="async">
             <div><span>Setup</span><strong>Sofa Installation</strong><small>Leg fitting, sectional alignment and hardware tightening</small></div>
           </a>
           <a class="service-card" href="sofa-repair-chennai.html">
-            <img src="img/slider-sofa-repair.jpg" alt="Sofa repair">
+            <img src="img/slider-sofa-repair.jpg" alt="Sofa repair" decoding="async">
             <div><span>Repair</span><strong>Sofa Repair</strong><small>Frame, support, fitting and scope inspection</small></div>
           </a>
           <a class="service-card" href="bed-repair-chennai.html">
-            <img src="img/slider-bed-repair.jpg" alt="Bed repair">
+            <img src="img/slider-bed-repair.jpg" alt="Bed repair" decoding="async">
             <div><span>Carpenter</span><strong>Bed Repair</strong><small>Loose joints, supports and hydraulic fitting checks</small></div>
           </a>
           <a class="service-card" href="furniture-assembly-chennai.html">
-            <img src="img/service-wardrobe-assembly.png" alt="Furniture assembly">
+            <img src="img/service-wardrobe-assembly.png" alt="Furniture assembly" decoding="async">
             <div><span>Furniture</span><strong>Furniture Assembly</strong><small>Wardrobe, cabinet, table and storage furniture setup</small></div>
           </a>
           <a class="service-card" href="ac-service-repair.html">
-            <img src="img/service-ac-cleaning.jpg" alt="AC service">
+            <img src="img/service-ac-cleaning.jpg" alt="AC service" decoding="async">
             <div><span>Cooling care</span><strong>AC Service</strong><small>Cleaning, diagnosis, installation and repair support</small></div>
           </a>
         </div>
@@ -160,14 +136,14 @@
         <div class="section-head">
           <div>
             <span class="tag">How it works</span>
-            <h2>Clear process from booking to visit.</h2>
+            <h2>Clear process from service enquiry to visit.</h2>
           </div>
           <p>The customer knows what happens before paying, after submitting and before the professional starts work.</p>
         </div>
         <div class="process-grid">
           <article class="process-card"><span>01</span><strong>Select city</strong><p>Choose the service city and enter complete visit address.</p></article>
           <article class="process-card"><span>02</span><strong>Add service</strong><p>Select bed, sofa, furniture, handyman or AC requirement.</p></article>
-          <article class="process-card"><span>03</span><strong>Confirm Rs 49</strong><p>Booking reference is generated and callback starts.</p></article>
+          <article class="process-card"><span>03</span><strong>Confirm No online payment</strong><p>Service enquiry reference is generated and callback starts.</p></article>
           <article class="process-card"><span>04</span><strong>Quote on visit</strong><p>Final charge is shared after checking scope and parts.</p></article>
         </div>
       </div>
@@ -200,8 +176,8 @@
     <div class="wrap">
       <span>The Fix Nation - Trusted Home Services</span>
       <span>Call: +91 94078 40541</span>
-      <span>Booking confirmation charge: Rs 49</span>
+      <span>Service enquiry confirmation charge: No online payment</span>
     </div>
   </footer>
-<nav class="tfn-site-dock" aria-label="Contact The Fix Nation"><a href="tel:+919407840541">Call us</a><a href="https://wa.me/919407840541" target="_blank" rel="noopener">WhatsApp</a></nav></body>
+<nav class="tfn-site-dock" aria-label="Contact The Fix Nation"><a href="tel:+919407840541">Call us</a><a href="https://wa.me/919407840541" target="_blank" rel="noopener" data-city-whatsapp="">WhatsApp</a></nav></body>
 </html>
