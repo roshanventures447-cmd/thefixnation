@@ -17,3 +17,38 @@ footer{background:#f3f8f2;color:#56695b;border-top:1px solid #e1ebdd;padding-top
 .location-strip{display:grid;grid-template-columns:minmax(190px,280px) max-content;justify-content:start;align-items:end;gap:10px 12px}.location-strip label{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:auto}.location-strip select{max-width:none;width:100%;min-width:0;height:48px}.location-strip button{height:48px;white-space:nowrap}.location-strip p{grid-column:1/-1;margin:0;text-align:left}.hero-location{position:relative;z-index:1;max-width:700px;margin:0 auto 16px;padding:0 20px;background:transparent;border:0;justify-content:center;grid-template-columns:minmax(190px,280px) max-content}.hero{height:auto;min-height:400px;padding-bottom:35px;overflow:hidden}.hero h1{margin-bottom:26px}.hero .searchbar{max-width:700px}.hero-location p{font-size:12px}.hero-location label{text-align:left;font-size:13px}.hero-location select,.hero-location button{background:#fff;border-radius:10px}.hero-location button{color:#326b47;border:1px solid #b9d6c2}.hero-location select{border:1px solid #dce5dd}@media(max-width:650px){.location-strip{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 16px}.location-strip label{width:auto;max-width:none}.location-strip select{max-width:none;font-size:14px;padding:8px}.location-strip button{font-size:12px;padding:9px}.hero-location{margin-bottom:10px;padding:0 16px}.hero{min-height:400px}.hero h1{font-size:27px}.hero-location p{font-size:12px}}
 
 .seo-breadcrumb{max-width:1180px;margin:18px auto;padding:0 20px;font-size:14px;color:#46664d}.seo-breadcrumb a{text-decoration:underline}#service-guidance p,#service-guidance li{max-width:850px;line-height:1.8}#active-service-directory h3{margin-top:30px}
+
+/* The Fix Nation workshop design — December 2026 */
+.city-context{display:none!important}
+.tfn-header{border-bottom:1px solid #dce7dc!important;background:#fcfdf9!important}
+.tfn-brandmark{border-radius:50%!important;background:#e0efc8!important;color:#264a32!important}
+.tfn-pro{border-radius:8px!important}.tfn-header-call{border-radius:8px!important}
+.hero.tfn-workshop-hero{height:auto!important;min-height:0!important;max-width:1180px;margin:32px auto 28px;padding:32px!important;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;text-align:left;background:#f1f6e9;border:1px solid #dce7cf;border-radius:20px;overflow:hidden}
+.workshop-copy{align-self:center;min-width:0}.workshop-eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:#456347;margin:0 0 20px}
+.tfn-workshop-hero h1{font-size:clamp(27px,3vw,40px)!important;line-height:1.18!important;letter-spacing:-1.2px;margin:0 0 24px!important;text-align:left}
+.tfn-workshop-hero .hero-location{padding:0!important;margin:0 0 16px!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important;gap:10px!important}
+.tfn-workshop-hero .hero-location label{flex:1;min-width:0}.tfn-workshop-hero select{width:100%!important;min-width:0!important;border-radius:8px!important}
+.tfn-workshop-hero [data-locate]{border-radius:8px!important;font-size:13px!important;padding:12px!important;white-space:normal}
+.tfn-workshop-hero [data-location-status]{font-size:12px!important;margin:4px 0!important}
+.tfn-workshop-hero .searchbar{max-width:none;margin:0!important}.tfn-workshop-hero .search{height:50px;border-radius:8px;box-shadow:none}
+.workshop-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.workshop-actions a{padding:13px 17px;border:1px solid #275b3e;border-radius:8px;font-size:13px;font-weight:700;color:#275b3e;background:white}.workshop-actions a:first-child{background:#275b3e;color:white}
+.workshop-photo{margin:0;position:relative;min-height:370px;border-radius:12px;overflow:hidden;background:#dce5cf}.workshop-photo img{width:100%;height:100%;position:absolute;object-fit:cover}.workshop-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:34px 22px 20px;background:linear-gradient(transparent,#153b2beb);color:white;font-size:11px;letter-spacing:1.6px}.workshop-photo figcaption span{display:block;font-size:20px;letter-spacing:0;margin-top:8px}
+.categories{max-width:1180px!important;margin:0 auto 35px!important;gap:12px!important;padding:0!important}.category{border-radius:12px!important;background:#fff!important;border:1px solid #e1e7db!important;box-shadow:none!important;padding:16px 8px!important}.category img{width:72px!important;height:72px!important;border-radius:10px!important;object-fit:cover}.category:hover{background:#f1f6e9!important;border-color:#71966c!important}.category span{font-size:14px!important}.service{border-radius:12px!important;box-shadow:none!important}.banner{border-radius:12px!important}
+@media(max-width:760px){.hero.tfn-workshop-hero{margin:16px 14px 22px;padding:20px!important;grid-template-columns:1fr;gap:22px}.workshop-photo{min-height:240px}.tfn-workshop-hero h1{font-size:29px!important}.categories{margin:0 14px 28px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.category{width:auto!important;min-width:0!important}.workshop-actions a{flex:1;text-align:center}.tfn-workshop-hero .hero-location{display:flex!important;flex-wrap:wrap!important}.tfn-workshop-hero .hero-location label{flex-basis:55%}}
+
+/* Wider desktop composition, retaining comfortable reading widths. */
+@media(min-width:1000px){
+.hero.tfn-workshop-hero{max-width:1480px;width:calc(100% - 64px);grid-template-columns:1.05fr 1fr;gap:48px;padding:40px!important}
+.categories{max-width:1480px!important;width:calc(100% - 64px)}
+body:has(.tfn-workshop-hero) .content{max-width:1480px;width:calc(100% - 64px);margin-left:auto;margin-right:auto}
+.workshop-photo{min-height:430px}
+}
+@media(min-width:1700px){
+.hero.tfn-workshop-hero,.categories,body:has(.tfn-workshop-hero) .content{max-width:1680px!important;width:calc(100% - 112px)}
+}
+
+/* Responsive image sizing and long-text containment. */
+img{max-width:100%} .info-card,.service,.workshop-copy{min-width:0} .info-card p,.content-section p{overflow-wrap:break-word}
+@media(max-width:480px){.tfn-header nav{gap:8px!important}.tfn-header .tfn-pro{display:none}.workshop-actions a{min-width:120px}.tfn-workshop-hero .hero-location label{flex-basis:100%!important}}
+
+img[width][height]:not([class]){object-fit:cover}.workshop-photo img{height:100%}
