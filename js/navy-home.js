@@ -8,47 +8,47 @@ function choose(c){state.city=c[1];sync()}
 const radians=v=>v*Math.PI/180;
 function distance(lat,lon,c){const a=Math.sin(radians(c[2]-lat)/2)**2+Math.cos(radians(lat))*Math.cos(radians(c[2]))*Math.sin(radians(c[3]-lon)/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
 document.querySelectorAll('[data-locate]').forEach(button=>button.addEventListener('click',()=>{
- const request=++locationRequest;
- if(!navigator.geolocation || !window.isSecureContext){status.textContent='Location is unavailable here. Please select your city manually.';return;}
- button.disabled=true;status.textContent='Finding your nearest service city…';
- navigator.geolocation.getCurrentPosition(pos=>{
-  button.disabled=false;if(request!==locationRequest)return;
-  if(pos.coords.accuracy>10000){status.textContent='Location is too approximate. Please select your city manually.';return;}
-  const nearest=cities.map(c=>({c,d:distance(pos.coords.latitude,pos.coords.longitude,c)})).sort((a,b)=>a.d-b.d)[0];
-  if(nearest.d>nearest.c[4]){status.textContent='Your location is outside our listed city areas. Select a city manually or call to check coverage.';return;}
-  // Approximate city detection, never an address or availability guarantee.
-  choose(nearest.c);
-  status.textContent=`Nearest city: ${nearest.c[1]}. Check the selection; our team will confirm your exact area.`;
- },err=>{button.disabled=false;if(request!==locationRequest)return;status.textContent=err.code===1?'Location permission was not allowed. Select your city manually.':err.code===3?'Location request timed out. Select your city or try again.':'Could not find your location. Please select your city manually.';},{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+const request=++locationRequest;
+if(!navigator.geolocation || !window.isSecureContext){status.textContent='Location is unavailable here. Please select your city manually.';return;}
+button.disabled=true;status.textContent='Finding your nearest service city…';
+navigator.geolocation.getCurrentPosition(pos=>{
+button.disabled=false;if(request!==locationRequest)return;
+if(pos.coords.accuracy>10000){status.textContent='Location is too approximate. Please select your city manually.';return;}
+const nearest=cities.map(c=>({c,d:distance(pos.coords.latitude,pos.coords.longitude,c)})).sort((a,b)=>a.d-b.d)[0];
+if(nearest.d>nearest.c[4]){status.textContent='Your location is outside our listed city areas. Select a city manually or call to check coverage.';return;}
+// Approximate city detection, never an address or availability guarantee.
+choose(nearest.c);
+status.textContent=`Nearest city: ${nearest.c[1]}. Check the selection; our team will confirm your exact area.`;
+},err=>{button.disabled=false;if(request!==locationRequest)return;status.textContent=err.code===1?'Location permission was not allowed. Select your city manually.':err.code===3?'Location request timed out. Select your city or try again.':'Could not find your location. Please select your city manually.';},{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
 }));
 })();
 // Contact intent only: never represents a completed call or confirmed lead.
 (() => {
-  if (window.tfnContactTrackingInstalled) return;
-  window.tfnContactTrackingInstalled = true;
-  document.addEventListener('click', event => {
-    if (event.defaultPrevented || typeof window.gtag !== 'function') return;
-    const anchor = event.target?.closest?.('a[href]');
-    if (!anchor) return;
-    let url; try { url = new URL(anchor.href, location.href); } catch { return; }
-    const method = url.protocol === 'tel:' ? 'phone' :
-      url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com'].includes(url.hostname) ? 'whatsapp' : '';
-    if (!method) return;
-    const file = location.pathname.split('/').pop() || 'index.html';
-    const knownCities = ['new-delhi','noida','gurugram','mumbai','pune','chennai','hyderabad','kolkata','lucknow','jamshedpur','vadodara','surat','indore'];
-    const picker = {value:state.city.toLowerCase().replaceAll(' ','-')};
-    const selected = knownCities.includes(picker?.value) ? picker.value : '';
-    const routeCity = knownCities.find(c => file.endsWith('-' + c + '.html'));
-    const service = ['furniture-assembly-repair','furniture-assembly','furniture-repair','bed-assembly','bed-repair','sofa-repair','wardrobe-installation'].find(s => file === s + '.html' || file.startsWith(s + '-')) || 'general-furniture';
-    const area = anchor.closest('header') ? 'header' : anchor.closest('footer') ? 'footer' : 'page';
-    try {
-      window.gtag('event', 'contact_click', {
-        contact_method: method,
-        service_city: selected || routeCity || 'not-selected',
-        service_type: state.service || service,
-        contact_placement: area,
-        page_path: location.pathname
-      });
-    } catch { /* Analytics must never interrupt calling or WhatsApp. */ }
-  });
+if (window.tfnContactTrackingInstalled) return;
+window.tfnContactTrackingInstalled = true;
+document.addEventListener('click', event => {
+if (event.defaultPrevented || typeof window.gtag !== 'function') return;
+const anchor = event.target?.closest?.('a[href]');
+if (!anchor) return;
+let url; try { url = new URL(anchor.href, location.href); } catch { return; }
+const method = url.protocol === 'tel:' ? 'phone' :
+url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com'].includes(url.hostname) ? 'whatsapp' : '';
+if (!method) return;
+const file = location.pathname.split('/').pop() || 'index.html';
+const knownCities = ['new-delhi','noida','gurugram','mumbai','pune','chennai','hyderabad','kolkata','lucknow','jamshedpur','vadodara','surat','indore'];
+const picker = {value:state.city.toLowerCase().replaceAll(' ','-')};
+const selected = knownCities.includes(picker?.value) ? picker.value : '';
+const routeCity = knownCities.find(c => file.endsWith('-' + c + '.html'));
+const service = ['furniture-assembly-repair','furniture-assembly','furniture-repair','bed-assembly','bed-repair','sofa-repair','wardrobe-installation'].find(s => file === s + '.html' || file.startsWith(s + '-')) || 'general-furniture';
+const area = anchor.closest('header') ? 'header' : anchor.closest('footer') ? 'footer' : 'page';
+try {
+window.gtag('event', 'contact_click', {
+contact_method: method,
+service_city: selected || routeCity || 'not-selected',
+service_type: state.service || service,
+contact_placement: area,
+page_path: location.pathname
+});
+} catch {  }
+});
 })();
