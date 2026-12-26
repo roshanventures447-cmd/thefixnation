@@ -82,3 +82,5 @@ Paytm note:
 - Paytm Merchant Key must stay on backend only.
 - Do not paste Paytm Merchant Key in `index.html`, `js/script.js` or `js/lead-config.js`.
 - Use `PAYTM-GATEWAY-SETUP.md` before adding the gateway.
+
+<!-- TFN owner draft PR smoke test; do not merge -->
