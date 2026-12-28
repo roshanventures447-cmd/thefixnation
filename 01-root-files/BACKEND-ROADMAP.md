@@ -1,4 +1,4 @@
-# The Fix Nation UrbanClap-Level Backend Roadmap
+# The Fix Nation Marketplace-Level Backend Roadmap
 
 ## Already strengthened in the free setup
 
@@ -12,7 +12,7 @@
 - Selected-row menu actions for payment verification and professional assignment.
 - Priority tagging for Chennai, Bangalore, Hyderabad and Mumbai.
 
-## What is needed for a true UrbanClap-style backend
+## What is needed for a true marketplace-style backend
 
 1. Real database: Supabase, Firebase, PostgreSQL or MySQL.
 2. Admin panel: booking queue, worker assignment, payment verification, status timeline and filters.
