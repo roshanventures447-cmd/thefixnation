@@ -3,8 +3,16 @@ const tfnRouteCities = {"ahmedabad":"Ahmedabad","amritsar":"Amritsar","balotra":
 const tfnRouteServices = ['furniture-assembly-repair','wardrobe-installation','furniture-assembly','furniture-repair','handyman-service','bed-assembly','bed-repair','sofa-assembly','sofa-repair','home-services'];
 function tfnRoute(file) {
   const service=tfnRouteServices.find(s=>file.startsWith(s+'-'));
-  const slug=service && file.endsWith('.html')?file.slice(service.length+1,-5):'';
-  return {service,slug,city:tfnRouteCities[slug]||''};
+  let slug=service && file.endsWith('.html')?file.slice(service.length+1,-5):'';
+  let locality='';
+  // Existing locality landings use home-services-<locality>-<city>.html.
+  // Match the longest known city suffix, so Delhi NCR is not reduced to Delhi or Noida.
+  if(service==='home-services' && !tfnRouteCities[slug]){
+    const citySlug=Object.keys(tfnRouteCities).sort((a,b)=>b.length-a.length)
+      .find(c=>slug.endsWith('-'+c));
+    if(citySlug){locality=slug.slice(0,-citySlug.length-1).replaceAll('-',' ');slug=citySlug;}
+  }
+  return {service,slug,city:tfnRouteCities[slug]||'',locality};
 }
 (() => {
 'use strict';
@@ -36,7 +44,8 @@ function apply(next,persist=true){
   if(url.hostname!=='wa.me'||url.pathname!=='/919407840541')return;
   // Explicit page-specific quote messages take precedence on a matching service route.
   if(routeCity && city?.[0]===routeCity[0] && url.searchParams.has('text') && !a.hasAttribute('data-city-whatsapp'))return;
-  a.href='https://wa.me/919407840541?text='+encodeURIComponent(`Hi The Fix Nation, I need ${description}${city?' in '+city[1]:'. Please help me check my service city'}. My locality and PIN: . Please share availability and charges.`);
+  const locality=route.locality && city?.[0]===routeCity?.[0]?route.locality+' (please confirm PIN)':'';
+  a.href='https://wa.me/919407840541?text='+encodeURIComponent(`Hi The Fix Nation, I need ${description}${city?' in '+city[1]:'. Please help me check my service city'}. My locality and PIN: ${locality}. Please share availability and charges.`);
  });
 }
 function choose(next){
