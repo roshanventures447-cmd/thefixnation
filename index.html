@@ -216,7 +216,25 @@ footer a:hover{color:var(--orange-dark)}
 [id]{scroll-margin-top:78px}
 }
 @media(max-width:360px){.wrap{padding-inline:12px}.nav .logo small{font-size:.5rem}.nav .btn{font-size:.8rem}.pill{font-size:.75rem}.trust .wrap{grid-template-columns:1fr}}
-#cityChips{max-height:190px;overflow-y:auto;padding:4px;scrollbar-width:thin}.city{padding:10px 15px;font-size:.92rem}.city-search{margin:0 0 18px}.city-search input{width:100%;max-width:420px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-weight:700;color:var(--ink);background:#fff;outline:none}.city-search input:focus{border-color:var(--orange)}</style>
+
+.book-city-picker{position:relative}
+.book-city-field{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;background:#fbfcfe;padding:0 15px;color:var(--muted)}
+.book-city-field:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px #ff6f0015;background:#fff}
+.book-city-field svg{flex:none;width:21px;height:21px}
+.book-city-field input{flex:1;min-width:0;width:100%;border:0!important;background:transparent!important;outline:none!important;padding:14px 0;font:inherit;font-size:16px;font-weight:700;color:var(--ink)}
+.book-city-field input::placeholder{color:var(--muted);font-weight:600}
+.book-city-field .city-clear{flex:none;border:0;background:none;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer;padding:10px 3px}
+.book-city-picker [hidden]{display:none!important}
+.book-city-results{list-style:none;padding:5px;margin:8px 0 0;max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 12px 25px #0b274510}
+.book-city-results [role=option]{padding:11px 13px;border-radius:9px;font-weight:700;color:var(--ink);cursor:pointer}
+.book-city-results [role=option]:hover,.book-city-results [role=option].highlight{background:var(--tint2);color:var(--orange-dark)}
+.book-city-results [aria-selected=true]{color:var(--orange-dark)}
+.book-city-help{margin:7px 2px 0;font-size:.82rem;color:var(--muted);font-weight:600}
+.book-select{display:block;width:100%;max-width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:12px 44px 12px 15px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fbfcfe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2371859c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;-webkit-appearance:none;cursor:pointer}
+.book-select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff6f0015;outline:none;background-color:#fff}
+.book-slot-field{margin-bottom:16px}.book-slot-field label{font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+
+.city{padding:10px 15px;font-size:.92rem}.city-search{margin:0 0 18px}.city-search input{width:100%;max-width:420px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-weight:700;color:var(--ink);background:#fff;outline:none}.city-search input:focus{border-color:var(--orange)}</style>
 <link rel="preload" as="image" href="img/navy-60b867f2a1.jpeg" fetchpriority="high">
 <meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://www.googletagmanager.com"><style>
 /* Final approved preview: light real animation, hero cards below image */
@@ -290,10 +308,17 @@ footer a:hover{color:var(--orange-dark)}
   <p>Pick your city, service and preferred time — we prepare your WhatsApp message for you. All you do is press send.</p></div></div>
   <div class="builder"><div class="b-grid">
     <div>
-      <div class="step" id="stepCity"><div class="step-head"><span class="step-num">1</span><b>Your city</b><span>72 cities active</span></div><div class="chips" id="cityChips"></div></div>
-      <div class="step" id="stepSvc"><div class="step-head"><span class="step-num">2</span><b>Choose a service</b><span>Select one</span></div><div class="chips" id="svcChips"></div></div>
+      <div class="step" id="stepCity"><div class="step-head"><span class="step-num">1</span><b>Your city</b><span>72 cities active</span></div><div class="book-city-picker" id="bookCityPicker">
+        <div class="book-city-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="bookCitySearch" type="text" inputmode="search" autocomplete="off" placeholder="Search your city…" role="combobox" aria-label="Search your city" aria-autocomplete="list" aria-expanded="false" aria-controls="bookCityResults" aria-describedby="bookCityHelp">
+          <button id="bookCityClear" class="city-clear" type="button" aria-label="Clear city" hidden>×</button>
+        </div>
+        <ul id="bookCityResults" class="book-city-results" role="listbox" aria-label="Matching cities" hidden></ul>
+        <p id="bookCityHelp" class="book-city-help" role="status">Type or tap to choose from 72 cities.</p>
+      </div></div>
+      <div class="step" id="stepSvc"><div class="step-head"><span class="step-num">2</span><b>Choose a service</b><span>Select one</span></div><select id="bookServiceSelect" class="book-select" aria-label="Choose a service"><option value="">Select a service…</option></select></div>
       <div class="step" id="stepWhen"><div class="step-head"><span class="step-num">3</span><b>When, and what exactly?</b><span>Optional, but helpful</span></div>
-        <div class="chips" id="slotChips" style="margin-bottom:16px"></div>
+        <div class="book-slot-field"><label for="bookSlotSelect">Preferred time slot</label><select id="bookSlotSelect" class="book-select"><option value="">Select a time slot (optional)…</option></select></div>
         <div class="b-inputs">
           <div><label for="bName">Your name</label><input id="bName" type="text" placeholder="e.g. Rahul Sharma" autocomplete="name"></div>
           <div><label for="bDate">Preferred date</label><input id="bDate" type="date"></div>
@@ -429,14 +454,72 @@ const TFN_SERVICE_PAGES=new Set(["bed-assembly-ahmedabad.html","bed-assembly-ban
 var SLOTS=["Morning 9–12","Afternoon 12–3","Evening 3–6","Evening 6–9","Whenever available"];
 var state={city:"",service:"",slot:""};
 function el(id){return document.getElementById(id)}
-function chip(label,group){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;b.dataset.value=label;b.addEventListener("click",function(){state[group]=(state[group]===label)?"":label;sync()});return b}
-function markChips(id,group){var k=el(id).children;for(var i=0;i<k.length;i++)k[i].classList.toggle("on",k[i].dataset.value===state[group])}
 var heroCity=el("heroCity");
 heroCity.innerHTML='<option value="">Select your city</option>'+CITIES.map(function(c){return "<option>"+c+"</option>"}).join("");
 heroCity.addEventListener("change",function(){state.city=heroCity.value;sync()});
-CITIES.forEach(function(c){el("cityChips").appendChild(chip(c,"city"))});
-SERVICES.forEach(function(s){el("svcChips").appendChild(chip(s.name,"service"))});
-SLOTS.forEach(function(s){el("slotChips").appendChild(chip(s,"slot"))});
+var bookCityInput=el("bookCitySearch"), bookCityResults=el("bookCityResults"), bookCityClear=el("bookCityClear"), bookCityHelp=el("bookCityHelp");
+var bookCityMatches=[], bookCityActive=-1;
+function normalizeCity(txt){return txt.toLowerCase().trim().replace(/[\s-]+/g," ")}
+function renderBookCityResults(showAll){
+ var q=showAll?"":normalizeCity(bookCityInput.value);
+ var aliases={"bengaluru":"bangalore","gurgaon":"gurugram","calcutta":"kolkata","bombay":"mumbai","madras":"chennai","baroda":"vadodara"};
+ q=aliases[q]||q;
+ bookCityMatches=CITIES.filter(function(c){return normalizeCity(c).includes(q)});
+ bookCityResults.replaceChildren();
+ bookCityActive=-1;bookCityInput.removeAttribute("aria-activedescendant");
+ bookCityMatches.forEach(function(c,i){
+  var li=document.createElement("li");li.id="bookCityOption"+i;li.setAttribute("role","option");li.setAttribute("aria-selected",String(state.city===c));li.textContent=c;
+  li.addEventListener("mousedown",function(e){e.preventDefault()});
+  li.addEventListener("click",function(){chooseBookCity(c)});
+  bookCityResults.appendChild(li);
+ });
+ bookCityResults.hidden=!bookCityMatches.length;
+ bookCityInput.setAttribute("aria-expanded",String(bookCityMatches.length>0));
+ bookCityHelp.textContent=bookCityMatches.length?(q?bookCityMatches.length+" matching "+(bookCityMatches.length===1?"city":"cities")+". Choose a result.":"Choose a city from 72 locations."):"No matching city. Try another spelling or contact us.";
+}
+function closeBookCityResults(){
+ bookCityResults.hidden=true;bookCityInput.setAttribute("aria-expanded","false");bookCityInput.removeAttribute("aria-activedescendant");bookCityActive=-1;
+ bookCityHelp.textContent=state.city?"Selected: "+state.city:bookCityInput.value.trim()?"Choose a matching city to continue.":"Type or tap to choose from 72 cities.";
+}
+function syncBookCity(preserveDraft){
+ if(!preserveDraft&&bookCityInput.value!==state.city){bookCityInput.value=state.city;closeBookCityResults()}
+ bookCityClear.hidden=!bookCityInput.value;
+ if(bookCityResults.hidden&&!preserveDraft)bookCityHelp.textContent=state.city?"Selected: "+state.city:"Type or tap to choose from 72 cities.";
+}
+function chooseBookCity(c){
+ if(CITIES.indexOf(c)<0)return;
+ state.city=c;bookCityInput.value=c;bookCityInput.focus();closeBookCityResults();sync();
+}
+bookCityInput.addEventListener("focus",function(){renderBookCityResults(bookCityInput.value===state.city)});
+bookCityInput.addEventListener("click",function(){if(bookCityResults.hidden)renderBookCityResults(bookCityInput.value===state.city)});
+bookCityInput.addEventListener("input",function(){
+ if(bookCityInput.value!==state.city){state.city="";sync(true)}
+ renderBookCityResults(false);
+});
+bookCityInput.addEventListener("keydown",function(e){
+ if(e.key==="Escape"){closeBookCityResults();e.preventDefault();return}
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+  e.preventDefault();if(bookCityResults.hidden)renderBookCityResults(bookCityInput.value===state.city);
+  if(!bookCityMatches.length)return;
+  var dir=e.key==="ArrowDown"?1:-1;
+  bookCityActive=bookCityActive<0?(dir===1?0:bookCityMatches.length-1):(bookCityActive+dir+bookCityMatches.length)%bookCityMatches.length;
+  Array.from(bookCityResults.children).forEach(function(li,i){li.classList.toggle("highlight",i===bookCityActive)});
+  var active=bookCityResults.children[bookCityActive];bookCityInput.setAttribute("aria-activedescendant",active.id);active.scrollIntoView({block:"nearest"});return;
+ }
+ if(e.key==="Enter"&&!bookCityResults.hidden){
+  e.preventDefault();var exact=bookCityMatches.find(c=>normalizeCity(c)===normalizeCity(bookCityInput.value));
+  var c=bookCityActive>=0?bookCityMatches[bookCityActive]:exact||(bookCityMatches.length===1?bookCityMatches[0]:null);
+  if(c)chooseBookCity(c);
+ }
+});
+bookCityClear.addEventListener("click",function(){state.city="";bookCityInput.value="";sync();bookCityInput.focus();renderBookCityResults(true)});
+el("bookCityPicker").addEventListener("focusout",function(e){if(!el("bookCityPicker").contains(e.relatedTarget))closeBookCityResults()});
+var bookServiceSelect=el("bookServiceSelect"),bookSlotSelect=el("bookSlotSelect");
+function addBookOption(select,label){var option=document.createElement("option");option.value=label;option.textContent=label;select.appendChild(option)}
+SERVICES.forEach(function(s){addBookOption(bookServiceSelect,s.name)});
+SLOTS.forEach(function(s){addBookOption(bookSlotSelect,s)});
+bookServiceSelect.addEventListener("change",function(){state.service=SERVICES.some(s=>s.name===bookServiceSelect.value)?bookServiceSelect.value:"";sync()});
+bookSlotSelect.addEventListener("change",function(){state.slot=SLOTS.includes(bookSlotSelect.value)?bookSlotSelect.value:"";sync()});
 var cityGrid=el("cityGrid");
 CITIES.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="city";b.dataset.value=c;b.innerHTML="<i></i>"+c;b.addEventListener("click",function(){state.city=c;sync();el("book").scrollIntoView({behavior:"smooth"})});cityGrid.appendChild(b)});
 var citySearch=el("citySearch");if(citySearch){citySearch.addEventListener("input",function(){var q=citySearch.value.trim().toLowerCase();Array.prototype.forEach.call(cityGrid.children,function(b){b.style.display=b.dataset.value.toLowerCase().indexOf(q)>-1?"":"none"})})}
@@ -503,7 +586,7 @@ function cityServiceLink(service,city){
  if(TFN_SERVICE_PAGES.has(broad))return {href:broad,label:'Furniture services in '+city+' →'};
  return {href:'#book',label:'Enquire in '+city+' →'};
 }
-function sync(){
+function sync(preserveCityDraft){
  const slug=state.city.toLowerCase().replaceAll(' ','-');
  document.querySelectorAll('.local-detail').forEach(a=>{
  const link=cityServiceLink(a.dataset.path,state.city);
@@ -513,7 +596,7 @@ function sync(){
  try{if(slug)localStorage.setItem('tfn-active-city',slug);else localStorage.removeItem('tfn-active-city')}catch{}
  document.querySelectorAll('header a[href*="wa.me"],footer a[href*="wa.me"]').forEach(a=>a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Hi The Fix Nation, I need furniture service'+(state.city?' in '+state.city:'')+'.'));
 
-  markChips("cityChips","city");markChips("svcChips","service");markChips("slotChips","slot");
+  syncBookCity(preserveCityDraft===true);if(bookServiceSelect.value!==state.service)bookServiceSelect.value=state.service;if(bookSlotSelect.value!==state.slot)bookSlotSelect.value=state.slot;
   Array.prototype.forEach.call(cityGrid.children,function(b){b.classList.toggle("on",b.dataset.value===state.city)});
   if(heroCity.value!==state.city)heroCity.value=state.city;
   el("stepCity").classList.toggle("done",!!state.city);
