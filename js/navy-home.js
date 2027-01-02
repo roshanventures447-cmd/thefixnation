@@ -35,7 +35,8 @@ const method = url.protocol === 'tel:' ? 'phone' :
 url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com'].includes(url.hostname) ? 'whatsapp' : '';
 if (!method) return;
 const file = location.pathname.split('/').pop() || 'index.html';
-const knownCities = ['new-delhi','noida','gurugram','mumbai','pune','chennai','hyderabad','kolkata','lucknow','jamshedpur','vadodara','surat','indore'];
+// Match the homepage's actual service-city list (72), not the legacy location subset.
+const knownCities = (typeof CITIES !== 'undefined' && Array.isArray(CITIES) ? CITIES : []).map(city => city.toLowerCase().replaceAll(' ','-'));
 const picker = {value:state.city.toLowerCase().replaceAll(' ','-')};
 const selected = knownCities.includes(picker?.value) ? picker.value : '';
 const routeCity = knownCities.find(c => file.endsWith('-' + c + '.html'));
